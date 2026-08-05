@@ -50,6 +50,7 @@ import { useChildrenState } from './useChildrenState';
 import { useDetailState } from './useDetailState';
 import { useHoverIndentGuide } from './useHoverIndentGuide';
 import { useSearch } from './useSearch';
+import { useTraceToLogsForSpan } from './useTraceToLogsForSpan';
 import { useViewRange } from './useViewRange';
 
 const ADAPTIVE_TRACES_APP_PLUGIN_ID = 'grafana-adaptivetraces-app' as const;
@@ -80,6 +81,7 @@ type Props = {
   spanFilters?: TraceSearchProps;
   timeRange: TimeRange;
   hideHeaderDetails?: boolean;
+  dataFrameDataSourceUids?: Array<string | undefined>;
 };
 
 export function TraceView(props: Props) {
@@ -190,6 +192,7 @@ export function TraceView(props: Props) {
   const logsDataSourceSettings = logsUid ? loadedLogsSettings : undefined;
   const metricsDataSourceSettings = metricsUid ? loadedMetricsSettings : undefined;
   const profilesDataSourceSettings = profilesUid ? loadedProfilesSettings : undefined;
+  const getTraceToLogsForSpan = useTraceToLogsForSpan(props.dataFrameDataSourceUids);
 
   const dataLinksContext = useDataLinksContext();
 
@@ -199,9 +202,11 @@ export function TraceView(props: Props) {
       createSpanLinkFactory({
         splitOpenFn: props.splitOpenFn!,
         traceToLogsOptions,
+        getTraceToLogsForSpan,
         traceToMetricsOptions,
         traceToProfilesOptions,
         dataFrame: props.dataFrames[0],
+        dataFrames: props.dataFrames,
         createFocusSpanLink,
         trace: traceProp,
         dataLinkPostProcessor: dataLinksContext?.dataLinkPostProcessor,
@@ -212,6 +217,7 @@ export function TraceView(props: Props) {
     [
       props.splitOpenFn,
       traceToLogsOptions,
+      getTraceToLogsForSpan,
       traceToMetricsOptions,
       traceToProfilesOptions,
       props.dataFrames,

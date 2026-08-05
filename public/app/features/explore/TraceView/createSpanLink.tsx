@@ -42,9 +42,11 @@ import { getDefaultMetricTags, getDefaultProfilingTags, getFormattedTags, getSpa
 export function createSpanLinkFactory({
   splitOpenFn,
   traceToLogsOptions,
+  getTraceToLogsForSpan,
   traceToMetricsOptions,
   traceToProfilesOptions,
   dataFrame,
+  dataFrames,
   createFocusSpanLink,
   trace,
   dataLinkPostProcessor,
@@ -54,9 +56,11 @@ export function createSpanLinkFactory({
 }: {
   splitOpenFn: SplitOpen;
   traceToLogsOptions?: TraceToLogsOptionsV2;
+  getTraceToLogsForSpan?: GetTraceToLogsForSpan;
   traceToMetricsOptions?: TraceToMetricsOptions;
   traceToProfilesOptions?: TraceToProfilesOptions;
   dataFrame?: DataFrame;
+  dataFrames?: DataFrame[];
   createFocusSpanLink?: (traceId: string, spanId: string) => LinkModel<Field>;
   trace: Trace;
   dataLinkPostProcessor?: DataLinkPostProcessor;
@@ -68,8 +72,11 @@ export function createSpanLinkFactory({
     return undefined;
   }
 
+  const frames = dataFrames && dataFrames.length > 0 ? dataFrames : [dataFrame];
+  const getDataFrameForSpan = (span: TraceSpan): DataFrame =>
+    frames[span.dataFrameIndex ?? 0] ?? frames[0] ?? dataFrame;
+
   let scopedVars = scopedVarsFromTrace(trace.duration, trace.traceName, trace.traceID);
-  const hasLinks = dataFrame.fields.some((f) => Boolean(f.config.links?.length));
 
   const createSpanLinks = legacyCreateSpanLinkFactory(
     splitOpenFn,
@@ -82,11 +89,15 @@ export function createSpanLinkFactory({
     dataFrame,
     dataLinkPostProcessor,
     logsDataSourceSettings,
-    metricsDataSourceSettings
+    metricsDataSourceSettings,
+    getTraceToLogsForSpan
   );
 
   return function SpanLink(span: TraceSpan): SpanLinkDef[] | undefined {
     let spanLinks = createSpanLinks(span);
+
+    const spanDataFrame = getDataFrameForSpan(span);
+    const hasLinks = spanDataFrame.fields.some((f) => Boolean(f.config.links?.length));
 
     if (hasLinks) {
       scopedVars = {
@@ -95,7 +106,7 @@ export function createSpanLinkFactory({
         ...scopedVarsFromTags(span, traceToProfilesOptions),
       };
       // We should be here only if there are some links in the dataframe
-      const fields = dataFrame.fields.filter((f) => Boolean(f.config.links?.length))!;
+      const fields = spanDataFrame.fields.filter((f) => Boolean(f.config.links?.length))!;
       try {
         const hasConfiguredPyroscopeDS = profilesDataSourceSettings?.type === 'grafana-pyroscope-datasource';
         const hasPyroscopeProfile = span.tags.some((tag) => tag.key === pyroscopeProfileIdTagKey);
@@ -107,8 +118,13 @@ export function createSpanLinkFactory({
             field,
             rowIndex: span.dataFrameRowIndex!,
             splitOpenFn,
-            range: getTimeRangeFromSpan(span, undefined, undefined, shouldCreatePyroscopeLink),
-            dataFrame,
+            range: getTimeRangeFromSpan(
+              span,
+              shouldCreatePyroscopeLink ? undefined : { startMs: -120000, endMs: 120000 },
+              undefined,
+              shouldCreatePyroscopeLink
+            ),
+            dataFrame: spanDataFrame,
             vars: scopedVars,
           });
           links = links.concat(fieldLinksForExplore);
@@ -146,6 +162,17 @@ export const defaultProfilingKeys = getDefaultProfilingTags();
 export const pyroscopeProfileIdTagKey = 'pyroscope.profile.id';
 const feO11yTagKey = 'gf.feo11y.app.id';
 
+/**
+ * Trace to logs configuration resolved for a single span. Spans in one trace can come from different tracing
+ * datasources (e.g. a Mixed datasource panel), each linked to its own logs datasource.
+ */
+export interface SpanTraceToLogs {
+  traceToLogsOptions?: TraceToLogsOptionsV2;
+  logsDataSourceSettings?: DataSourceInstanceSettings<DataSourceJsonData>;
+}
+
+export type GetTraceToLogsForSpan = (span: TraceSpan) => SpanTraceToLogs | undefined;
+
 function legacyCreateSpanLinkFactory(
   splitOpenFn: SplitOpen,
   field: Field,
@@ -155,8 +182,9 @@ function legacyCreateSpanLinkFactory(
   scopedVars?: ScopedVars,
   dataFrame?: DataFrame,
   dataLinkPostProcessor?: DataLinkPostProcessor,
-  logsDataSourceSettings?: DataSourceInstanceSettings<DataSourceJsonData>,
-  metricsDataSourceSettings?: DataSourceInstanceSettings<DataSourceJsonData>
+  defaultLogsDataSourceSettings?: DataSourceInstanceSettings<DataSourceJsonData>,
+  metricsDataSourceSettings?: DataSourceInstanceSettings<DataSourceJsonData>,
+  getTraceToLogsForSpan?: GetTraceToLogsForSpan
 ) {
   return function SpanLink(span: TraceSpan): SpanLinkDef[] {
     scopedVars = {
@@ -165,10 +193,17 @@ function legacyCreateSpanLinkFactory(
     };
     const links: SpanLinkDef[] = [];
 
+    // Fall back to the configuration of the datasource used to view the trace when there is no per-span override.
+    const spanTraceToLogs = getTraceToLogsForSpan?.(span);
+    const spanTraceToLogsOptions = spanTraceToLogs?.traceToLogsOptions ?? traceToLogsOptions;
+    const logsDataSourceSettings = spanTraceToLogs
+      ? spanTraceToLogs.logsDataSourceSettings
+      : defaultLogsDataSourceSettings;
+
     // TODO: This should eventually move into specific data sources and added to the data frame as we no longer use the
     //  deprecated blob format and we can map the link easily in data frame.
-    if (logsDataSourceSettings && traceToLogsOptions) {
-      const { query, tags } = getTraceToLogsSpanQuery(span, logsDataSourceSettings, traceToLogsOptions);
+    if (logsDataSourceSettings && spanTraceToLogsOptions) {
+      const { query, tags } = getTraceToLogsSpanQuery(span, logsDataSourceSettings, spanTraceToLogsOptions);
 
       // query can be false in case the simple UI tag mapping is used but none of them are present in the span.
       // For custom query, this is always defined and we check if the interpolation matched all variables later on.
@@ -190,12 +225,12 @@ function legacyCreateSpanLinkFactory(
             range: getTimeRangeFromSpan(
               span,
               {
-                startMs: traceToLogsOptions.spanStartTimeShift
-                  ? rangeUtil.intervalToMs(traceToLogsOptions.spanStartTimeShift)
-                  : 0,
-                endMs: traceToLogsOptions.spanEndTimeShift
-                  ? rangeUtil.intervalToMs(traceToLogsOptions.spanEndTimeShift)
-                  : 0,
+                startMs: spanTraceToLogsOptions.spanStartTimeShift
+                  ? rangeUtil.intervalToMs(spanTraceToLogsOptions.spanStartTimeShift)
+                  : -120000,
+                endMs: spanTraceToLogsOptions.spanEndTimeShift
+                  ? rangeUtil.intervalToMs(spanTraceToLogsOptions.spanEndTimeShift)
+                  : 120000,
               },
               isSplunkDS
             ),

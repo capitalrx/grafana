@@ -81,7 +81,7 @@ describe('createSpanLinkFactory', () => {
   describe('should return loki link', () => {
     const traceId = '7946b05c2e2e4e5a';
     const spanId = '6605c7b08e715d6c';
-    const defaultRange = { from: '1602637200000', to: '1602637201000' };
+    const defaultRange = { from: '1602637080000', to: '1602637321000' };
     const fieldVariants = [
       { trace: 'trace_id', span: 'span_id' },
       { trace: 'traceID', span: 'spanID' },
@@ -456,10 +456,10 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef).toBeDefined();
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toContain(
-        `${encodeURIComponent('{"range":{"from":"1602637200000","to":"1602637201000"}')}`
+        `${encodeURIComponent('{"range":{"from":"1602637080000","to":"1602637321000"}')}`
       );
       expect(linkDef!.href).not.toContain(
-        `${encodeURIComponent('{"range":{"from":"1602637200000","to":"1602637200000"}')}`
+        `${encodeURIComponent('{"range":{"from":"1602637080000","to":"1602637080000"}')}`
       );
     });
 
@@ -478,7 +478,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          '{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"splunkUID","queries":[{"query":"cluster=\\"cluster1\\" hostname=\\"hostname1\\" service_namespace=\\"namespace1\\" \\"7946b05c2e2e4e5a\\" \\"6605c7b08e715d6c\\"","refId":"","datasource":{"type":"grafana-splunk-datasource","uid":"splunkUID"}}]}'
+          '{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"splunkUID","queries":[{"query":"cluster=\\"cluster1\\" hostname=\\"hostname1\\" service_namespace=\\"namespace1\\" \\"7946b05c2e2e4e5a\\" \\"6605c7b08e715d6c\\"","refId":"","datasource":{"type":"grafana-splunk-datasource","uid":"splunkUID"}}]}'
         )}`
       );
     });
@@ -502,7 +502,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          '{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"splunkUID","queries":[{"query":"ip=\\"192.168.0.1\\"","refId":"","datasource":{"type":"grafana-splunk-datasource","uid":"splunkUID"}}]}'
+          '{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"splunkUID","queries":[{"query":"ip=\\"192.168.0.1\\"","refId":"","datasource":{"type":"grafana-splunk-datasource","uid":"splunkUID"}}]}'
         )}`
       );
     });
@@ -529,7 +529,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          '{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"splunkUID","queries":[{"query":"hostname=\\"hostname1\\" ip=\\"192.168.0.1\\"","refId":"","datasource":{"type":"grafana-splunk-datasource","uid":"splunkUID"}}]}'
+          '{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"splunkUID","queries":[{"query":"hostname=\\"hostname1\\" ip=\\"192.168.0.1\\"","refId":"","datasource":{"type":"grafana-splunk-datasource","uid":"splunkUID"}}]}'
         )}`
       );
     });
@@ -559,7 +559,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          '{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"splunkUID","queries":[{"query":"service=\\"serviceName\\" pod=\\"podName\\"","refId":"","datasource":{"type":"grafana-splunk-datasource","uid":"splunkUID"}}]}'
+          '{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"splunkUID","queries":[{"query":"service=\\"serviceName\\" pod=\\"podName\\"","refId":"","datasource":{"type":"grafana-splunk-datasource","uid":"splunkUID"}}]}'
         )}`
       );
     });
@@ -838,10 +838,10 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef).toBeDefined();
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toContain(
-        `${encodeURIComponent('{"range":{"from":"1602637200000","to":"1602637201000"}')}`
+        `${encodeURIComponent('{"range":{"from":"1602637080000","to":"1602637321000"}')}`
       );
       expect(linkDef!.href).not.toContain(
-        `${encodeURIComponent('{"range":{"from":"1602637200000","to":"1602637200000"}')}`
+        `${encodeURIComponent('{"range":{"from":"1602637080000","to":"1602637080000"}')}`
       );
     });
 
@@ -863,7 +863,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          `{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"${searchUID}","queries":[{"query":"\\"6605c7b08e715d6c\\" AND \\"7946b05c2e2e4e5a\\" AND cluster:\\"cluster1\\" AND hostname:\\"hostname1\\" AND service_namespace:\\"namespace1\\"","refId":"","metrics":[{"id":"1","type":"logs"}],"datasource":{"type":"elasticsearch","uid":"${searchUID}"}}]}`
+          `{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"${searchUID}","queries":[{"query":"\\"6605c7b08e715d6c\\" AND \\"7946b05c2e2e4e5a\\" AND cluster:\\"cluster1\\" AND hostname:\\"hostname1\\" AND service_namespace:\\"namespace1\\"","refId":"","metrics":[{"id":"1","type":"logs"}],"datasource":{"type":"elasticsearch","uid":"${searchUID}"}}]}`
         )}`
       );
     });
@@ -891,7 +891,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef).toBeDefined();
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(decodeURIComponent(linkDef!.href)).toBe(
-        `/explore?left={"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"searchUID","queries":[{"query":"\\"7946b05c2e2e4e5a\\"","refId":"","metrics":[{"id":"1","type":"logs"}],"datasource":{"type":"elasticsearch","uid":"${searchUID}"}}]}`
+        `/explore?left={"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"searchUID","queries":[{"query":"\\"7946b05c2e2e4e5a\\"","refId":"","metrics":[{"id":"1","type":"logs"}],"datasource":{"type":"elasticsearch","uid":"${searchUID}"}}]}`
       );
     });
 
@@ -917,7 +917,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          `{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"${searchUID}","queries":[{"query":"ip:\\"192.168.0.1\\"","refId":"","metrics":[{"id":"1","type":"logs"}],"datasource":{"type":"elasticsearch","uid":"${searchUID}"}}]}`
+          `{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"${searchUID}","queries":[{"query":"ip:\\"192.168.0.1\\"","refId":"","metrics":[{"id":"1","type":"logs"}],"datasource":{"type":"elasticsearch","uid":"${searchUID}"}}]}`
         )}`
       );
     });
@@ -947,7 +947,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          `{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"${searchUID}","queries":[{"query":"hostname:\\"hostname1\\" AND ip:\\"192.168.0.1\\"","refId":"","metrics":[{"id":"1","type":"logs"}],"datasource":{"type":"elasticsearch","uid":"${searchUID}"}}]}`
+          `{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"${searchUID}","queries":[{"query":"hostname:\\"hostname1\\" AND ip:\\"192.168.0.1\\"","refId":"","metrics":[{"id":"1","type":"logs"}],"datasource":{"type":"elasticsearch","uid":"${searchUID}"}}]}`
         )}`
       );
     });
@@ -980,7 +980,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          `{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"${searchUID}","queries":[{"query":"service:\\"serviceName\\" AND pod:\\"podName\\"","refId":"","metrics":[{"id":"1","type":"logs"}],"datasource":{"type":"elasticsearch","uid":"${searchUID}"}}]}`
+          `{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"${searchUID}","queries":[{"query":"service:\\"serviceName\\" AND pod:\\"podName\\"","refId":"","metrics":[{"id":"1","type":"logs"}],"datasource":{"type":"elasticsearch","uid":"${searchUID}"}}]}`
         )}`
       );
     });
@@ -1028,10 +1028,10 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef).toBeDefined();
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toContain(
-        `${encodeURIComponent('{"range":{"from":"1602637200000","to":"1602637201000"}')}`
+        `${encodeURIComponent('{"range":{"from":"1602637080000","to":"1602637321000"}')}`
       );
       expect(linkDef!.href).not.toContain(
-        `${encodeURIComponent('{"range":{"from":"1602637200000","to":"1602637200000"}')}`
+        `${encodeURIComponent('{"range":{"from":"1602637080000","to":"1602637080000"}')}`
       );
     });
 
@@ -1053,7 +1053,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          `{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"${searchUID}","queries":[{"query":"\\"6605c7b08e715d6c\\" AND \\"7946b05c2e2e4e5a\\" AND cluster=\\"cluster1\\" AND hostname=\\"hostname1\\" AND service_namespace=\\"namespace1\\"","refId":"","datasource":{"type":"googlecloud-logging-datasource","uid":"${searchUID}"}}]}`
+          `{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"${searchUID}","queries":[{"query":"\\"6605c7b08e715d6c\\" AND \\"7946b05c2e2e4e5a\\" AND cluster=\\"cluster1\\" AND hostname=\\"hostname1\\" AND service_namespace=\\"namespace1\\"","refId":"","datasource":{"type":"googlecloud-logging-datasource","uid":"${searchUID}"}}]}`
         )}`
       );
     });
@@ -1081,7 +1081,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef).toBeDefined();
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(decodeURIComponent(linkDef!.href)).toBe(
-        `/explore?left={"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"searchUID","queries":[{"query":"\\"7946b05c2e2e4e5a\\"","refId":"","datasource":{"type":"googlecloud-logging-datasource","uid":"${searchUID}"}}]}`
+        `/explore?left={"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"searchUID","queries":[{"query":"\\"7946b05c2e2e4e5a\\"","refId":"","datasource":{"type":"googlecloud-logging-datasource","uid":"${searchUID}"}}]}`
       );
     });
 
@@ -1107,7 +1107,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          `{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"${searchUID}","queries":[{"query":"ip=\\"192.168.0.1\\"","refId":"","datasource":{"type":"googlecloud-logging-datasource","uid":"${searchUID}"}}]}`
+          `{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"${searchUID}","queries":[{"query":"ip=\\"192.168.0.1\\"","refId":"","datasource":{"type":"googlecloud-logging-datasource","uid":"${searchUID}"}}]}`
         )}`
       );
     });
@@ -1137,7 +1137,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          `{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"${searchUID}","queries":[{"query":"hostname=\\"hostname1\\" AND ip=\\"192.168.0.1\\"","refId":"","datasource":{"type":"googlecloud-logging-datasource","uid":"${searchUID}"}}]}`
+          `{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"${searchUID}","queries":[{"query":"hostname=\\"hostname1\\" AND ip=\\"192.168.0.1\\"","refId":"","datasource":{"type":"googlecloud-logging-datasource","uid":"${searchUID}"}}]}`
         )}`
       );
     });
@@ -1170,7 +1170,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          `{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"${searchUID}","queries":[{"query":"service=\\"serviceName\\" AND pod=\\"podName\\"","refId":"","datasource":{"type":"googlecloud-logging-datasource","uid":"${searchUID}"}}]}`
+          `{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"${searchUID}","queries":[{"query":"service=\\"serviceName\\" AND pod=\\"podName\\"","refId":"","datasource":{"type":"googlecloud-logging-datasource","uid":"${searchUID}"}}]}`
         )}`
       );
     });
@@ -1283,7 +1283,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          `{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"falconLogScaleUID","queries":[{"lsql":"cluster=\\"cluster1\\" OR hostname=\\"hostname1\\" OR service_namespace=\\"namespace1\\" or \\"7946b05c2e2e4e5a\\" or \\"6605c7b08e715d6c\\"","refId":"","datasource":{"type":"grafana-falconlogscale-datasource","uid":"${falconLogScaleUID}"}}]}`
+          `{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"falconLogScaleUID","queries":[{"lsql":"cluster=\\"cluster1\\" OR hostname=\\"hostname1\\" OR service_namespace=\\"namespace1\\" or \\"7946b05c2e2e4e5a\\" or \\"6605c7b08e715d6c\\"","refId":"","datasource":{"type":"grafana-falconlogscale-datasource","uid":"${falconLogScaleUID}"}}]}`
         )}`
       );
     });
@@ -1307,7 +1307,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          `{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"falconLogScaleUID","queries":[{"lsql":"ip=\\"192.168.0.1\\"","refId":"","datasource":{"type":"grafana-falconlogscale-datasource","uid":"${falconLogScaleUID}"}}]}`
+          `{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"falconLogScaleUID","queries":[{"lsql":"ip=\\"192.168.0.1\\"","refId":"","datasource":{"type":"grafana-falconlogscale-datasource","uid":"${falconLogScaleUID}"}}]}`
         )}`
       );
     });
@@ -1334,7 +1334,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          `{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"falconLogScaleUID","queries":[{"lsql":"hostname=\\"hostname1\\" OR ip=\\"192.168.0.1\\"","refId":"","datasource":{"type":"grafana-falconlogscale-datasource","uid":"${falconLogScaleUID}"}}]}`
+          `{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"falconLogScaleUID","queries":[{"lsql":"hostname=\\"hostname1\\" OR ip=\\"192.168.0.1\\"","refId":"","datasource":{"type":"grafana-falconlogscale-datasource","uid":"${falconLogScaleUID}"}}]}`
         )}`
       );
     });
@@ -1364,7 +1364,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          `{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"falconLogScaleUID","queries":[{"lsql":"service=\\"serviceName\\" OR pod=\\"podName\\"","refId":"","datasource":{"type":"grafana-falconlogscale-datasource","uid":"${falconLogScaleUID}"}}]}`
+          `{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"falconLogScaleUID","queries":[{"lsql":"service=\\"serviceName\\" OR pod=\\"podName\\"","refId":"","datasource":{"type":"grafana-falconlogscale-datasource","uid":"${falconLogScaleUID}"}}]}`
         )}`
       );
     });
@@ -1647,7 +1647,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          '{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"victoriaLogsUID","queries":[{"expr":"cluster:=\\"cluster1\\" AND hostname:=\\"hostname1\\" AND service_namespace:=\\"namespace1\\"","refId":"","datasource":{"type":"victoriametrics-logs-datasource","uid":"victoriaLogsUID"}}]}'
+          '{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"victoriaLogsUID","queries":[{"expr":"cluster:=\\"cluster1\\" AND hostname:=\\"hostname1\\" AND service_namespace:=\\"namespace1\\"","refId":"","datasource":{"type":"victoriametrics-logs-datasource","uid":"victoriaLogsUID"}}]}'
         )}`
       );
     });
@@ -1669,7 +1669,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          '{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"victoriaLogsUID","queries":[{"expr":"span_id:=\\"6605c7b08e715d6c\\" AND trace_id:=\\"7946b05c2e2e4e5a\\" AND cluster:=\\"cluster1\\" AND hostname:=\\"hostname1\\" AND service_namespace:=\\"namespace1\\"","refId":"","datasource":{"type":"victoriametrics-logs-datasource","uid":"victoriaLogsUID"}}]}'
+          '{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"victoriaLogsUID","queries":[{"expr":"span_id:=\\"6605c7b08e715d6c\\" AND trace_id:=\\"7946b05c2e2e4e5a\\" AND cluster:=\\"cluster1\\" AND hostname:=\\"hostname1\\" AND service_namespace:=\\"namespace1\\"","refId":"","datasource":{"type":"victoriametrics-logs-datasource","uid":"victoriaLogsUID"}}]}'
         )}`
       );
     });
@@ -1699,7 +1699,7 @@ describe('createSpanLinkFactory', () => {
       expect(linkDef?.type).toBe(SpanLinkType.Logs);
       expect(linkDef!.href).toBe(
         `/explore?left=${encodeURIComponent(
-          '{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"victoriaLogsUID","queries":[{"expr":"hostname:=\\"hostname1\\" AND ip:=\\"192.168.0.1\\"","refId":"","datasource":{"type":"victoriametrics-logs-datasource","uid":"victoriaLogsUID"}}]}'
+          '{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"victoriaLogsUID","queries":[{"expr":"hostname:=\\"hostname1\\" AND ip:=\\"192.168.0.1\\"","refId":"","datasource":{"type":"victoriametrics-logs-datasource","uid":"victoriaLogsUID"}}]}'
         )}`
       );
     });
@@ -1734,16 +1734,89 @@ describe('dataFrame links', () => {
     expect(links![0].type).toBe(SpanLinkType.Unknown);
     expect(links![1].href).toBe(
       `/explore?left=${encodeURIComponent(
-        '{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"loki1_uid","queries":[{"message":"SELECT * FROM superhero WHERE name=host","datasource":{"uid":"loki1_uid"}}]}'
+        '{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"loki1_uid","queries":[{"message":"SELECT * FROM superhero WHERE name=host","datasource":{"uid":"loki1_uid"}}]}'
       )}`
     );
     expect(links![1].type).toBe(SpanLinkType.Unknown);
     expect(links![2].href).toBe(
       `/explore?left=${encodeURIComponent(
-        '{"range":{"from":"1602637200000","to":"1602637201000"},"datasource":"loki1_uid","queries":[{"expr":"go_memstats_heap_inuse_bytes{job=\'host\'}","datasource":{"uid":"loki1_uid"}}]}'
+        '{"range":{"from":"1602637080000","to":"1602637321000"},"datasource":"loki1_uid","queries":[{"expr":"go_memstats_heap_inuse_bytes{job=\'host\'}","datasource":{"uid":"loki1_uid"}}]}'
       )}`
     );
     expect(links![2].type).toBe(SpanLinkType.Unknown);
+  });
+
+  it("resolves field-level (e.g. correlation) links against the span's own originating frame, not the first frame", () => {
+    const frame0 = createMultiLinkDataFrame();
+    const frame1 = createDataFrame({
+      fields: [
+        { name: 'traceID', values: ['testTraceId'] },
+        { name: 'spanID', values: ['otherSpanId'] },
+        {
+          name: 'tags',
+          type: FieldType.other,
+          config: {
+            links: [
+              {
+                internal: {
+                  query: { message: 'SELECT * FROM otherhost' },
+                  datasourceUid: 'loki2_uid',
+                  datasourceName: 'loki2',
+                },
+                url: '',
+                title: 'Test',
+                origin: DataLinkConfigOrigin.Correlations,
+              },
+            ],
+          },
+          values: [{ key: 'host', value: 'otherhost' }],
+        },
+      ],
+    });
+
+    const createLink = createSpanLinkFactory({
+      splitOpenFn: jest.fn(),
+      dataFrame: frame0,
+      dataFrames: [frame0, frame1],
+      trace: dummyTraceData,
+    });
+
+    const links = createLink!(createTraceSpan({ dataFrameIndex: 1, dataFrameRowIndex: 0 }));
+
+    expect(links?.find((l) => l.href?.includes('loki2_uid'))).toBeDefined();
+    expect(links?.some((l) => l.href?.includes('loki1_uid'))).toBe(false);
+  });
+});
+
+describe('per-span trace to logs options (e.g. Mixed datasource panels)', () => {
+  beforeAll(() => {
+    setLinkSrv(new LinkSrv());
+    setTemplateSrv(new TemplateSrv());
+  });
+
+  const loki1 = { uid: 'loki1_uid', name: 'loki1', type: 'loki' } as unknown as DataSourceInstanceSettings;
+  const loki2 = { uid: 'loki2_uid', name: 'loki2', type: 'loki' } as unknown as DataSourceInstanceSettings;
+
+  it('uses getTraceToLogsForSpan to resolve a different logs datasource per span', () => {
+    const createLink = createSpanLinkFactory({
+      splitOpenFn: jest.fn(),
+      traceToLogsOptions: { customQuery: false, datasourceUid: 'loki1_uid' },
+      logsDataSourceSettings: loki1,
+      getTraceToLogsForSpan: (span) =>
+        span.dataFrameIndex === 1
+          ? { traceToLogsOptions: { customQuery: false, datasourceUid: 'loki2_uid' }, logsDataSourceSettings: loki2 }
+          : undefined,
+      trace: dummyTraceData,
+      dataFrame: dummyDataFrame,
+    });
+
+    const linksForFirstFrame = createLink!(createTraceSpan({ dataFrameIndex: 0 }));
+    const linksForSecondFrame = createLink!(createTraceSpan({ dataFrameIndex: 1 }));
+
+    expect(linksForFirstFrame?.[0]?.type).toBe(SpanLinkType.Logs);
+    expect(decodeURIComponent(linksForFirstFrame![0].href)).toContain('"datasource":"loki1_uid"');
+    expect(linksForSecondFrame?.[0]?.type).toBe(SpanLinkType.Logs);
+    expect(decodeURIComponent(linksForSecondFrame![0].href)).toContain('"datasource":"loki2_uid"');
   });
 });
 

@@ -69,8 +69,10 @@ export function createTraceLogsLink({
         {
           startMs: traceToLogsOptions.spanStartTimeShift
             ? rangeUtil.intervalToMs(traceToLogsOptions.spanStartTimeShift)
-            : 0,
-          endMs: traceToLogsOptions.spanEndTimeShift ? rangeUtil.intervalToMs(traceToLogsOptions.spanEndTimeShift) : 0,
+            : -120000,
+          endMs: traceToLogsOptions.spanEndTimeShift
+            ? rangeUtil.intervalToMs(traceToLogsOptions.spanEndTimeShift)
+            : 120000,
         },
         isSplunkDS
       ),
