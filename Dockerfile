@@ -13,7 +13,11 @@ ARG JS_SRC=js-builder
 
 # Dependabot cannot update dependencies listed in ARGs
 # By using FROM instructions we can delegate dependency updates to dependabot
-FROM 727574948438.dkr.ecr.us-east-1.amazonaws.com/capitalrx_base_hardened_alpine:latest AS alpine-base
+# The capitalrx hardened alpine base is published as separate single-arch repos rather
+# than a multi-arch manifest, so select by TARGETARCH. BuildKit only pulls the stage used.
+FROM 727574948438.dkr.ecr.us-east-1.amazonaws.com/capitalrx_base_hardened_alpine:latest AS alpine-base-amd64
+FROM 727574948438.dkr.ecr.us-east-1.amazonaws.com/capitalrx_base_hardened_alpine_arm:latest AS alpine-base-arm64
+FROM alpine-base-${TARGETARCH} AS alpine-base
 FROM ubuntu:24.04 AS ubuntu-base
 FROM --platform=${BUILDPLATFORM} golang:1.27.4-alpine AS go-builder-base
 FROM --platform=${JS_PLATFORM} node:24-alpine AS js-builder-base
