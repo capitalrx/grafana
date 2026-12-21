@@ -65,6 +65,9 @@ export default function SpanFlameGraph(props: SpanFlameGraphProps) {
   // Undefined ref resolves to the default DS — only use settings when a profiles UID is configured.
   const profilesDataSourceSettings = profilesUid ? loadedProfilesSettings : undefined;
   const theme = useTheme2();
+  // FlameGraph rebuilds its data container whenever getTheme changes identity, which resets internal state in a
+  // layout effect. An inline function would do that on every render and loop with the trace list's height re-measuring.
+  const getTheme = useCallback(() => theme, [theme]);
 
   const profileTag = span.tags.filter((tag) => tag.key === pyroscopeProfileIdTagKey);
   const profileTagValue = profileTag.length > 0 ? profileTag[0].value : undefined;
@@ -189,7 +192,7 @@ export default function SpanFlameGraph(props: SpanFlameGraphProps) {
       </div>
       <FlameGraph
         data={traceFlameGraphs[profileTagValue]}
-        getTheme={() => theme}
+        getTheme={getTheme}
         showFlameGraphOnly={true}
         disableCollapsing={true}
       />
