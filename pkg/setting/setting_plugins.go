@@ -33,10 +33,10 @@ func extractPluginSettings(sections []*ini.Section) config.PluginSettings {
 
 var (
 	defaultPreinstallPlugins = map[string]InstallPlugin{
-		// Default preinstalled plugins. grafana-lokiexplore-app is omitted: this fork bakes a Quickwit build of it
-		// into the image, and the catalog version must not be installed (or auto-updated) over it.
+		// Default preinstalled plugins. grafana-lokiexplore-app and grafana-exploretraces-app are omitted: this
+		// fork bakes Quickwit builds of them into the image, and the catalog versions must not be installed (or
+		// auto-updated) over them.
 		"grafana-pyroscope-app":         {ID: "grafana-pyroscope-app"},
-		"grafana-exploretraces-app":     {ID: "grafana-exploretraces-app"},
 		"grafana-metricsdrilldown-app":  {ID: "grafana-metricsdrilldown-app"},
 		"elasticsearch":                 {ID: "elasticsearch"},
 		"prometheus":                    {ID: "prometheus"},
