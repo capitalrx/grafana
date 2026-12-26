@@ -24,6 +24,7 @@ import { AssistantToolbarButtons } from '../FullscreenWorkspace/AssistantToolbar
 import { NavToolbarSeparator } from '../NavToolbar/NavToolbarSeparator';
 import { QuickAdd } from '../QuickAdd/QuickAdd';
 
+import { EnvironmentBadge } from './EnvironmentBadge';
 import { HelpTopBarButton } from './HelpTopBarButton';
 import { NavRightButton } from './InviteUserButton';
 import { ProfileButton } from './ProfileButton';
@@ -101,6 +102,7 @@ export const SingleTopBar = memo(function SingleTopBar({
           data-testid={!showToolbarLevel ? Components.NavToolbar.container : undefined}
         >
           <TopBarExtensionPoint />
+          <EnvironmentBadge />
           <TopSearchBarCommandPaletteTrigger />
           {!isSmallScreen && <QuickAdd />}
           <LazyFeatureControlButton />

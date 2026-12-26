@@ -121,6 +121,8 @@ export class GrafanaBootConfig {
   helpEnabled = false;
   profileEnabled = false;
   newsFeedEnabled = true;
+  environmentName = '';
+  environmentColor = '';
   ldapEnabled = false;
   jwtHeaderName = '';
   jwtUrlLogin = false;

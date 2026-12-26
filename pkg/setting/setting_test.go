@@ -989,3 +989,42 @@ func TestReadFrontendDevSettings(t *testing.T) {
 		require.Empty(t, cfg.FrontendDevServerURL)
 	})
 }
+
+func TestEnvironmentBadgeSettings(t *testing.T) {
+	t.Run("is unset by default", func(t *testing.T) {
+		cfg := NewCfg()
+		require.NoError(t, cfg.Load(CommandLineArgs{HomePath: "../../"}))
+		require.Empty(t, cfg.EnvironmentName)
+		require.Empty(t, cfg.EnvironmentColor)
+	})
+
+	t.Run("reads a color wrapped in backticks from the config file", func(t *testing.T) {
+		cfg, err := NewCfgFromBytes([]byte("[environment]\nname = Staging\ncolor = `#447a50`"))
+		require.NoError(t, err)
+		require.Equal(t, "Staging", cfg.EnvironmentName)
+		require.Equal(t, "#447a50", cfg.EnvironmentColor)
+	})
+
+	for _, tc := range []struct {
+		desc     string
+		color    string
+		expected string
+	}{
+		{desc: "hex with leading #", color: "#447a50", expected: "#447a50"},
+		{desc: "hex without leading #", color: "447a50", expected: "#447a50"},
+		{desc: "short hex", color: "#4A5", expected: "#4A5"},
+		{desc: "color name", color: "green", expected: ""},
+		{desc: "wrong length", color: "#447a5", expected: ""},
+		{desc: "css injection", color: "#447a50;display:none", expected: ""},
+	} {
+		t.Run("reads environment variables: "+tc.desc, func(t *testing.T) {
+			t.Setenv("GF_ENVIRONMENT_NAME", "Staging")
+			t.Setenv("GF_ENVIRONMENT_COLOR", tc.color)
+
+			cfg := NewCfg()
+			require.NoError(t, cfg.Load(CommandLineArgs{HomePath: "../../"}))
+			require.Equal(t, "Staging", cfg.EnvironmentName)
+			require.Equal(t, tc.expected, cfg.EnvironmentColor)
+		})
+	}
+}
