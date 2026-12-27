@@ -173,6 +173,9 @@ type FrontendSettingsDTO struct {
 	NewsFeedEnabled     bool `json:"newsFeedEnabled"`
 	QueryHistoryEnabled bool `json:"queryHistoryEnabled"`
 
+	EnvironmentName  string `json:"environmentName"`
+	EnvironmentColor string `json:"environmentColor"`
+
 	AnnotationAppPlatformEnabled bool `json:"annotationAppPlatformEnabled"`
 
 	GoogleAnalyticsId                   string `json:"googleAnalyticsId"`

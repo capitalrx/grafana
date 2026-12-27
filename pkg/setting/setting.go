@@ -482,6 +482,10 @@ type Cfg struct {
 
 	LocalFileSystemAvailable bool
 
+	// Badge shown in the top bar to identify the deployment environment
+	EnvironmentName  string
+	EnvironmentColor string
+
 	// Analytics
 	CheckForGrafanaUpdates               bool
 	CheckForPluginUpdates                bool
@@ -1611,6 +1615,7 @@ func (cfg *Cfg) parseINIFile(iniFile *ini.File) error {
 	cfg.StackID = valueAsString(iniFile.Section("environment"), "stack_id", "")
 	cfg.Slug = valueAsString(iniFile.Section("environment"), "stack_slug", "")
 	cfg.LocalFileSystemAvailable = iniFile.Section("environment").Key("local_file_system_available").MustBool(true)
+	cfg.readEnvironmentBadgeSettings()
 	cfg.InstanceName = valueAsString(iniFile.Section(""), "instance_name", "unknown_instance_name")
 	plugins := valueAsString(iniFile.Section("paths"), "plugins", "")
 	bundledPlugins := valueAsString(iniFile.Section("paths"), "bundled_plugins", "data/plugins-bundled")
@@ -1903,6 +1908,26 @@ func (cfg *Cfg) parseINIFile(iniFile *ini.File) error {
 
 func valueAsString(section *ini.Section, keyName string, defaultValue string) string {
 	return section.Key(keyName).MustString(defaultValue)
+}
+
+var hexColorPattern = regexp.MustCompile(`^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$`)
+
+func (cfg *Cfg) readEnvironmentBadgeSettings() {
+	section := cfg.Raw.Section("environment")
+	cfg.EnvironmentName = strings.TrimSpace(valueAsString(section, "name", ""))
+	cfg.EnvironmentColor = ""
+
+	color := strings.TrimSpace(valueAsString(section, "color", ""))
+	if color == "" {
+		return
+	}
+	// The frontend color utilities throw on malformed colors, which would take down the whole top bar.
+	match := hexColorPattern.FindStringSubmatch(color)
+	if match == nil {
+		cfg.Logger.Warn("Ignoring invalid environment color, expected a hex code such as #447a50", "color", color)
+		return
+	}
+	cfg.EnvironmentColor = "#" + match[1]
 }
 
 func (cfg *Cfg) readSAMLConfig() {
